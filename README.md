@@ -14,7 +14,7 @@ Site estático e educativo: uma "loja" que mostra o preço dos produtos sem impo
 | `produtos-tecnologia.js` | Eletrônicos e eletrodomésticos (Americanas) |
 | `fontes.html` | Página "Fontes e metodologia" (montada a partir de `produtos.js`) |
 | `carros.html` | Página "Por que carro paga tanto imposto?" (números puxados dos produtos) |
-| `imagens/` | Fotos enviadas à mão (Honda Bros 160, Biz e PCX 160) |
+| `imagens/` | Fotos enviadas à mão (BMW X1, Honda Bros 160, Biz e PCX 160) |
 
 ## As três lojas
 
