@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Por que carro paga tanto imposto? | Mercado Sem Imposto</title>
+  <meta name="description" content="Quanto do preço de um carro ou de uma moto é imposto, quais impostos entram na conta e por que alguns pagam mais.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 9 13 3h15v26H13L4 23z' fill='%23D93A2B'/%3E%3Ccircle cx='11' cy='16' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261129e">
+  <style>
+    body { padding-bottom: 0; }
+    .topo-simples { grid-template-areas: "marca"; grid-template-columns: 1fr; border-bottom: 1px solid var(--linha); }
+    .texto { max-width: 720px; margin: 0 auto; padding: 20px var(--margem) 48px; }
+    .texto h1 { font-stretch: 70%; font-weight: 880; font-size: clamp(36px, 10vw, 60px); line-height: 0.95; margin-top: 8px; text-wrap: balance; }
+    .texto h2 { font-stretch: 75%; font-weight: 850; font-size: 28px; line-height: 1.05; margin-top: 44px; text-wrap: balance; }
+    .texto p, .texto li { max-width: 64ch; }
+    .texto p { margin-top: 12px; font-size: 17px; }
+    .texto ul { padding-left: 20px; margin: 12px 0 0; }
+    .texto li + li { margin-top: 8px; }
+    .voltar { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; text-decoration: none; }
+    .voltar::before { content: "‹"; font-size: 26px; margin-right: 8px; line-height: 1; }
+    .abre { margin-top: 14px; font-size: 19px !important; color: var(--tinta-suave); }
+
+    /* O exemplo principal: um carro de verdade da loja */
+    .exemplo { margin-top: 24px; padding: 16px; border-radius: var(--raio-card); background: var(--superficie); box-shadow: var(--sombra); }
+    .exemplo-topo { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; }
+    .exemplo-foto { width: 96px; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--papel); }
+    .exemplo-foto img { width: 100%; height: 100%; object-fit: cover; }
+    .exemplo h3 { font-stretch: 75%; font-weight: 850; font-size: 24px; line-height: 1.05; }
+    .exemplo-versao { margin-top: 4px !important; font-size: 14px !important; color: var(--tinta-suave); }
+
+    /* Tabela "o motor muda o imposto" */
+    .tabela { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 15px; background: var(--superficie); border-radius: 14px; overflow: hidden; box-shadow: var(--sombra); }
+    .tabela th, .tabela td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--linha); vertical-align: top; }
+    .tabela tr:last-child td { border-bottom: 0; }
+    .tabela th { font-size: 13px; color: var(--tinta-suave); font-weight: 750; background: var(--papel); }
+    .tabela td.num { text-align: right; font-weight: 850; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tabela td small { display: block; color: var(--tinta-suave); font-size: 13px; }
+    .tabela .alto { color: var(--vermelho); }
+
+    /* Conta do "imposto por dentro" */
+    .conta-passos { margin-top: 16px; display: grid; gap: 8px; }
+    .passo { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--superficie); font-size: 16px; }
+    .passo strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .passo.destaque { background: var(--vermelho-fundo); color: var(--vermelho-escuro); font-weight: 750; }
+
+    .ranking { list-style: none; padding: 0 !important; margin-top: 16px !important; display: grid; gap: 8px; }
+    .ranking li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--superficie); margin: 0 !important; }
+    .ranking li span:last-child { font-weight: 850; color: var(--vermelho); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .ranking small { display: block; color: var(--tinta-suave); font-size: 13px; }
+
+    .chamada { display: flex; align-items: center; justify-content: center; margin-top: 36px; min-height: 54px; padding: 0 24px; border-radius: var(--raio-botao); background: var(--vermelho); color: #fff; font-weight: 850; font-size: 17px; text-decoration: none; }
+    .chamada:hover { background: var(--vermelho-escuro); }
+    .fontes-lista { font-size: 15px; color: var(--tinta-suave); }
+    .fontes-lista a { color: var(--tinta); }
+    .nota { font-size: 15px !important; color: var(--tinta-suave); }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-linha topo-simples">
+      <a class="marca" href="./" aria-label="Mercado Sem Imposto, início">
+        <svg class="marca-etiqueta" viewBox="0 0 40 32" aria-hidden="true"><path d="M2 16 12 3h26v26H12z"/><circle cx="12.5" cy="16" r="3"/></svg>
+        <span class="marca-nome"><span>Mercado</span><span>Sem Imposto</span></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="texto">
+    <a class="voltar" href="./#automoveis">Voltar para Automóveis</a>
+    <h1>Por que carro paga tanto imposto?</h1>
+    <p class="abre" id="abre">Num carro popular, cerca de 3 em cada 10 reais do preço são imposto.</p>
+
+    <!-- Preenchido com um carro real da loja -->
+    <section class="exemplo" id="exemplo" aria-label="Exemplo com um carro da loja"></section>
+
+    <h2>Quais impostos entram no preço</h2>
+    <p>Quando você compra um carro 0 km, três impostos principais já estão dentro do preço:</p>
+    <ul>
+      <li><strong>IPI</strong> (federal): imposto sobre produtos industrializados. Para carros, a alíquota muda conforme o motor, o combustível e, desde o Programa Mover (Lei 14.902/2024), também conforme a eficiência e as emissões do modelo.</li>
+      <li><strong>PIS e Cofins</strong> (federais): no caso dos carros, são cobrados de uma vez, na montadora, e o valor segue embutido até o consumidor (Lei 10.485/2002).</li>
+      <li><strong>ICMS</strong> (estadual): o imposto do estado. Na tabela usada pelos mercados e lojas de São Paulo, o carro novo aparece com <span data-icms-carro>12%</span>.</li>
+    </ul>
+    <p>Na conta do site, os impostos federais aparecem somados (IPI, PIS, Cofins e outros tributos federais que pesam no caminho do produto). É assim que a tabela do IBPT, a mesma das notas fiscais, divulga os números.</p>
+
+    <h2>Imposto sobre imposto</h2>
+    <p>O ICMS é calculado “por dentro”: ele faz parte da própria base sobre a qual é cobrado (Lei Complementar 87/1996, art. 13). Na prática, o percentual que aparece na lei é menor do que o peso real sobre o valor do carro sem o imposto.</p>
+    <div class="conta-passos" id="contaDentro"></div>
+    <p class="nota">Exemplo simplificado, só com o ICMS, para mostrar a conta. Os outros impostos se somam a ele.</p>
+
+    <h2>O tipo de veículo muda o imposto</h2>
+    <p>Na tabela do IBPT, cada tipo de veículo tem o seu código fiscal e o seu percentual. Os números abaixo são os mesmos usados na loja:</p>
+    <table class="tabela" id="tabelaTipos">
+      <thead><tr><th scope="col">Tipo</th><th scope="col" class="num">Federal</th><th scope="col" class="num">Estadual</th><th scope="col" class="num">Total</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="notaMotos"></p>
+
+    <h2>Quanto isso dá em reais</h2>
+    <p>Como o percentual vale sobre o preço todo, quanto mais caro o carro, maior o valor do imposto. Os veículos da loja que mais pagam imposto em reais:</p>
+    <ol class="ranking" id="ranking"></ol>
+
+    <h2>O que muda com a reforma tributária</h2>
+    <p>A reforma troca o PIS, a Cofins, o ICMS e o ISS por dois novos impostos sobre o consumo: a CBS (federal) e o IBS (estadual e municipal). O IPI fica zerado para a maior parte dos produtos. Depois de um ano de teste em 2026, a troca começa em 2027 e vai até 2033 (Lei Complementar 214/2025).</p>
+    <p>A mesma lei cria o Imposto Seletivo, que vai incidir sobre alguns produtos, entre eles os veículos. Quanto cada carro vai pagar no fim da transição ainda depende das alíquotas que serão definidas.</p>
+
+    <a class="chamada" href="./#automoveis">Ver os carros sem imposto</a>
+
+    <h2>Fontes</h2>
+    <ul class="fontes-lista">
+      <li>Percentuais: tabela IBPT “De Olho no Imposto”, versão <span data-versao>26.2.B</span>, São Paulo, produto nacional (<a href="https://ibpt.nfe.io/ncm/sp/87032100.json" target="_blank" rel="noopener">exemplo: carro até 1.0</a>).</li>
+      <li>Preços: Tabela FIPE de novembro de 2026, carro 0 km, versão mais barata de cada modelo.</li>
+      <li>Lei Complementar 87/1996 (Lei Kandir), art. 13: o ICMS integra a sua própria base de cálculo.</li>
+      <li>Lei 10.485/2002: PIS e Cofins concentrados nos fabricantes e importadores de veículos.</li>
+      <li>Lei 14.902/2024: Programa Mover (IPI conforme eficiência e emissões).</li>
+      <li>Lei Complementar 214/2025: CBS, IBS e Imposto Seletivo.</li>
+      <li><a href="fontes.html">Fontes e metodologia de todo o site</a></li>
+    </ul>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape-aviso"><strong>Site educativo. Não é uma loja. Valores aproximados.</strong></p>
+  </footer>
+
+  <script src="produtos.js?v=20261129e"></script>
+  <script src="produtos-automoveis.js?v=20261129e"></script>
+  <script>
+    (function () {
+      var todos = (window.PRODUTOS || []).filter(function (p) { return p.loja === "automoveis" && p.preco_final > 0 && p.percentual_imposto > 0; });
+      var inteiro = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+      var dec = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
+      function reais(v) { return inteiro.format(Math.round(v)); }
+      function pct(v) { return dec.format(v * 100) + "%"; }
+      function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+      if (!todos.length) return;
+
+      // 1) Exemplo: o carro mais barato da loja
+      var carros = todos.filter(function (p) { return p.categoria !== "Motos"; });
+      var ex = carros.slice().sort(function (a, b) { return a.preco_final - b.preco_final; })[0];
+      var imp = ex.preco_final * ex.percentual_imposto;
+      var fed = ex.preco_final * (ex.imposto_federal || 0);
+      var est = ex.preco_final * (ex.imposto_estadual || 0);
+      document.getElementById("abre").innerHTML = "No carro mais barato da loja, <strong>" + pct(ex.percentual_imposto) + "</strong> do preço é imposto. É quase 1 real de imposto a cada 3 reais pagos.";
+      document.getElementById("exemplo").innerHTML =
+        '<div class="exemplo-topo">' +
+          '<div class="exemplo-foto">' + (ex.imagem ? '<img src="' + esc(ex.imagem) + '" alt="" referrerpolicy="no-referrer">' : "") + "</div>" +
+          "<div><h3>" + esc(ex.nome) + '</h3><p class="exemplo-versao">' + esc(ex.detalhe || "") + "</p></div>" +
+        "</div>" +
+        '<div class="det-precos">' +
+          '<div class="det-preco det-sem"><span>Sem imposto</span><strong>' + reais(ex.preco_final - imp) + "</strong></div>" +
+          '<div class="det-preco det-com"><span>Você paga</span><strong>' + reais(ex.preco_final) + "</strong></div>" +
+        "</div>" +
+        '<div class="det-barra" aria-hidden="true"><span class="det-cor-produto" style="flex-grow:' + (1 - ex.percentual_imposto) + '"></span><span class="det-cor-federal" style="flex-grow:' + (ex.imposto_federal || 0) + '"></span><span class="det-cor-estadual" style="flex-grow:' + (ex.imposto_estadual || 0) + '"></span></div>' +
+        '<dl class="det-partes">' +
+          '<div class="det-linha"><dt><i class="det-cor det-cor-produto"></i><span>Carro<small>o que sobra sem os impostos</small></span></dt><dd>' + reais(ex.preco_final - imp) + "</dd></div>" +
+          '<div class="det-linha"><dt><i class="det-cor det-cor-federal"></i><span>Impostos federais<small>IPI, PIS, Cofins e outros</small></span></dt><dd>' + reais(fed) + "<small>" + pct(ex.imposto_federal) + " do preço</small></dd></div>" +
+          '<div class="det-linha"><dt><i class="det-cor det-cor-estadual"></i><span>Imposto estadual<small>ICMS de São Paulo</small></span></dt><dd>' + reais(est) + "<small>" + pct(ex.imposto_estadual) + " do preço</small></dd></div>" +
+        "</dl>";
+      var icms = ex.imposto_estadual || 0.12;
+      document.querySelectorAll("[data-icms-carro]").forEach(function (el) { el.textContent = pct(icms); });
+
+      // 2) Conta do imposto "por dentro", com o ICMS do carro
+      var base = 100, icmsReais = base * icms, sem = base - icmsReais;
+      document.getElementById("contaDentro").innerHTML =
+        '<div class="passo"><span>Preço com ICMS</span><strong>R$ 100,00</strong></div>' +
+        '<div class="passo"><span>ICMS de ' + pct(icms) + ' sobre esses R$ 100</span><strong>R$ ' + dec.format(icmsReais).replace(/^(\d+)$/, "$1,00") + "</strong></div>" +
+        '<div class="passo"><span>Valor sem o ICMS</span><strong>R$ ' + new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2 }).format(sem) + "</strong></div>" +
+        '<div class="passo destaque"><span>Peso real do ICMS sobre o valor sem ele</span><strong>' + pct(icmsReais / sem) + "</strong></div>";
+
+      // 3) Tabela por tipo de veículo (média do que está na loja)
+      var grupos = [
+        { nome: "Carro com motor 1.0", f: function (p) { return p.tipo === "Motor 1.0"; } },
+        { nome: "Carro com motor até 1.5", f: function (p) { return p.tipo === "Motor até 1.5"; } },
+        { nome: "Carro com motor acima de 1.5", f: function (p) { return p.tipo === "Motor acima de 1.5"; } },
+        { nome: "Elétrico ou híbrido", f: function (p) { return p.tipo === "Elétrico" || p.tipo === "Híbrido"; } },
+        { nome: "Picape flex", f: function (p) { return p.tipo === "Picape flex"; } },
+        { nome: "Picape a diesel", f: function (p) { return p.tipo === "Picape diesel"; } },
+        { nome: "Moto até 250 cc", f: function (p) { return p.categoria === "Motos" && p.percentual_imposto < 0.5; } },
+        { nome: "Moto de 250 a 500 cc", f: function (p) { return p.categoria === "Motos" && p.percentual_imposto >= 0.5; } }
+      ];
+      var linhas = grupos.map(function (g) {
+        var lista = todos.filter(g.f);
+        if (!lista.length) return "";
+        var m = function (campo) { return lista.reduce(function (s, p) { return s + (p[campo] || 0); }, 0) / lista.length; };
+        var tot = m("percentual_imposto");
+        var exemplos = lista.slice(0, 3).map(function (p) { return p.nome; }).join(", ");
+        return "<tr><td>" + g.nome + "<small>" + esc(exemplos) + "</small></td>" +
+          '<td class="num">' + pct(m("imposto_federal")) + '</td><td class="num">' + pct(m("imposto_estadual")) + "</td>" +
+          '<td class="num' + (tot >= 0.4 ? " alto" : "") + '">' + pct(tot) + "</td></tr>";
+      }).join("");
+      document.querySelector("#tabelaTipos tbody").innerHTML = linhas;
+      var motoAlta = todos.filter(function (p) { return p.categoria === "Motos" && p.percentual_imposto >= 0.5; });
+      if (motoAlta.length) {
+        document.getElementById("notaMotos").innerHTML = "Repare nas motos: na tabela, a parte federal delas é bem maior que a dos carros, e as de 250 a 500 cc ainda aparecem com ICMS de " +
+          pct(motoAlta[0].imposto_estadual) + ". Por isso uma " + esc(motoAlta[0].nome) + " chega a ter <strong>" + pct(motoAlta[0].percentual_imposto) + "</strong> do preço em imposto.";
+      }
+
+      // 4) Ranking em reais
+      document.getElementById("ranking").innerHTML = todos.slice().sort(function (a, b) {
+        return b.preco_final * b.percentual_imposto - a.preco_final * a.percentual_imposto;
+      }).slice(0, 5).map(function (p) {
+        return "<li><span>" + esc(p.nome) + "<small>Preço " + reais(p.preco_final) + ", " + pct(p.percentual_imposto) + " de imposto</small></span><span>" + reais(p.preco_final * p.percentual_imposto) + "</span></li>";
+      }).join("");
+    })();
+  </script>
+</body>
+</html>

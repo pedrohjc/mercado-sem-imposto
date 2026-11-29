@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fontes e metodologia | Mercado Sem Imposto</title>
+  <meta name="description" content="De onde vêm os preços e os percentuais de imposto do Mercado Sem Imposto.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 9 13 3h15v26H13L4 23z' fill='%23D93A2B'/%3E%3Ccircle cx='11' cy='16' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261129e">
+  <style>
+    body { padding-bottom: 0; }
+    .topo-simples { grid-template-areas: "marca"; grid-template-columns: 1fr; border-bottom: 1px solid var(--linha); }
+    .texto { max-width: 720px; margin: 0 auto; padding: 28px var(--margem) 48px; }
+    .texto h1 { font-stretch: 70%; font-weight: 880; font-size: clamp(34px, 9vw, 56px); line-height: 0.95; }
+    .texto h2 { font-stretch: 75%; font-weight: 850; font-size: 26px; line-height: 1.05; margin-top: 36px; }
+    .texto p, .texto li { max-width: 64ch; }
+    .texto p { margin-top: 12px; }
+    .texto ul { padding-left: 20px; margin: 12px 0 0; }
+    .texto li + li { margin-top: 6px; }
+    .conta { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--superficie); font-weight: 700; }
+    .fonte-item { margin-top: 14px; padding: 16px; border-radius: var(--raio-card); background: var(--superficie); box-shadow: var(--sombra); }
+    .fonte-item h3 { font-size: 18px; font-weight: 800; }
+    .fonte-item h3 span { font-weight: 400; color: var(--tinta-suave); font-size: 15px; }
+    .fonte-item dl { margin: 8px 0 0; font-size: 15px; }
+    .fonte-item dt { font-weight: 800; margin-top: 6px; }
+    .fonte-item dd { margin: 2px 0 0; color: var(--tinta-suave); }
+    .voltar { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; text-decoration: none; }
+    .voltar::before { content: "‹"; font-size: 26px; margin-right: 8px; line-height: 1; }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-linha topo-simples">
+    <a class="marca" href="./" aria-label="Mercado Sem Imposto, início">
+      <svg class="marca-etiqueta" viewBox="0 0 40 32" aria-hidden="true"><path d="M2 16 12 3h26v26H12z"/><circle cx="12.5" cy="16" r="3"/></svg>
+      <span class="marca-nome"><span>Mercado</span><span>Sem Imposto</span></span>
+    </a>
+    </div>
+  </header>
+
+  <main class="texto">
+    <a class="voltar" href="./">Voltar para a loja</a>
+    <h1>Fontes e metodologia</h1>
+    <p>Este é um site educativo. Não é uma loja e nada aqui está à venda. Os valores são aproximados.</p>
+
+    <h2>De onde vêm os preços</h2>
+    <p>Os preços são de produtos de marca, copiados da loja online de um supermercado de São Paulo (Sonda) no dia 25 de novembro de 2026. Cada produto da lista abaixo tem o link da página de onde o preço veio. Alguns estavam em promoção nesse dia. O pão francês não é vendido na loja online, então o preço dele é a média de São Paulo calculada pelo DIEESE em outubro de 2026.</p>
+    <p><strong>Automóveis:</strong> preço médio do carro ou da moto 0 km na Tabela FIPE de novembro de 2026, na versão mais barata de cada modelo (o preço “a partir de”).</p>
+    <p><strong>Tecnologia:</strong> preços da loja online da Americanas no dia 25 de novembro de 2026. Alguns produtos são vendidos por outras lojas dentro da Americanas; o nome da loja aparece no produto.</p>
+    <p>Preço de mercado muda toda semana e de loja para loja. Os valores servem como exemplo real de um dia, não como tabela oficial.</p>
+
+    <h2>De onde vem o percentual de imposto</h2>
+    <p>Cada produto tem uma <strong>estimativa da carga tributária total</strong> embutida no preço: impostos federais, estaduais e municipais somados. Todas as estimativas vêm do IBPT (Instituto Brasileiro de Planejamento e Tributação), por dois caminhos:</p>
+    <ul>
+      <li><strong>Maioria dos produtos:</strong> a tabela “De Olho no Imposto” do IBPT, versão 26.2.B, para São Paulo. É a tabela que os mercados usam para imprimir o valor aproximado dos tributos na nota fiscal (Lei 12.741/2012). Ela dá um percentual para cada código fiscal (NCM). O código de cada tipo de produto está na lista de fontes abaixo.</li>
+      <li><strong>Alimentos da cesta básica</strong> (arroz, feijão, café, açúcar, óleo, macarrão, farinhas, leite, manteiga, margarina, carnes, frango, peixe e ovos): esses itens têm isenções e ICMS reduzido que a tabela por código fiscal não mostra. Para eles usamos a estimativa do IBPT para alimentos básicos (10,4%; óleo de soja, 18,8%), publicada pelo Numerando. Farinhas, leite em pó, manteiga, margarina, carne suína, peixe e ovos não têm um número próprio, então recebem o mesmo valor dos outros alimentos básicos.</li>
+      <li><strong>Carros, motos e eletrônicos:</strong> também pela tabela do IBPT por código fiscal. A tabela traz um percentual para produto nacional e outro, maior, para importado. Usamos sempre o de produto nacional, o menor, porque nem sempre dá para saber onde cada modelo foi fabricado.</li>
+      <li>Frutas, legumes e verduras ficaram fora do site: não encontramos um percentual confiável para eles.</li>
+      <li>O número é uma média. Ele muda de estado para estado (o ICMS é diferente em cada um) e de produto para produto.</li>
+      <li>Os percentuais refletem o sistema atual. A partir de 2027 começa a transição para os novos impostos (CBS e IBS), que vai até 2033.</li>
+    </ul>
+
+    <h2>Como o preço sem imposto é calculado</h2>
+    <p>O site não digita o preço sem imposto. Ele faz uma conta:</p>
+    <p class="conta">Preço sem imposto = preço final × (1 − percentual de imposto)</p>
+    <p>Exemplo: um produto de R$ 100 com 40% de imposto aparece por R$ 60. É uma estimativa do quanto do preço é imposto. Não quer dizer que a loja venderia exatamente por esse valor se o imposto acabasse.</p>
+
+    <h2>Cesta básica e a reforma tributária</h2>
+    <p>Em 2027, os itens marcados como “Cesta básica” (arroz, feijão, café, açúcar, óleo, macarrão, farinhas, leite, manteiga, margarina, carnes, frango, peixe, ovos e pão francês) entram na Cesta Básica Nacional, com alíquota zero dos novos impostos (Lei Complementar 214/2025). Mas o ICMS estadual só deixa de existir em 2033, e parte do imposto continua embutida no caminho até o mercado: frete, energia, embalagem.</p>
+
+    <h2>Fotos</h2>
+    <p>As fotos do mercado e da tecnologia são das páginas das lojas de onde veio o preço. As fotos de carros e motos, quando aparecem, são da Wikimedia Commons. Quando não há foto, aparece um desenho do tipo de produto.</p>
+
+    <h2>Fontes de cada produto</h2>
+    <p id="coletaFontes"></p>
+    <div id="listaFontes"></div>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape-aviso"><strong>Site educativo. Não é uma loja. Valores aproximados.</strong></p>
+  </footer>
+
+  <script src="produtos.js?v=20261129e"></script>
+  <script src="produtos-automoveis.js?v=20261129e"></script>
+  <script src="produtos-tecnologia.js?v=20261129e"></script>
+  <script>
+    (function () {
+      var lista = document.getElementById("listaFontes");
+      var cfg = window.CONFIG || {};
+      document.getElementById("coletaFontes").textContent = cfg.coleta || "";
+      var pct = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
+      var reais = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+
+      function esc(s) { var d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+      function link(f) {
+        if (!f || !f.texto) return "Não informada";
+        return f.url ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.texto) + "</a>" : esc(f.texto);
+      }
+      function data(d) {
+        if (!d) return "";
+        var p = d.split("-");
+        return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : d;
+      }
+
+      var visiveis = (window.PRODUTOS || []).filter(function (p) {
+        return typeof p.preco_final === "number" && p.preco_final > 0 &&
+               typeof p.percentual_imposto === "number" && p.percentual_imposto > 0 && p.percentual_imposto < 1;
+      });
+
+      var nomesLojas = {};
+      (cfg.lojas || []).forEach(function (l) { nomesLojas[l.id] = l.nome; });
+      var lojaAnterior = null;
+      lista.innerHTML = visiveis.map(function (p) {
+        var loja = p.loja || "mercado";
+        var titulo = loja !== lojaAnterior ? '<h2 class="fontes-loja">' + esc(nomesLojas[loja] || loja) + "</h2>" : "";
+        lojaAnterior = loja;
+        return titulo + '<section class="fonte-item"><h3>' + esc(p.nome) + (p.detalhe ? " <span>" + esc(p.detalhe) + "</span>" : "") + "</h3>" +
+          "<dl>" +
+          "<dt>Preço final: " + reais.format(p.preco_final) + "</dt><dd>" + link(p.fonte_preco) + "</dd>" +
+          "<dt>Imposto estimado: " + pct.format(p.percentual_imposto * 100) + "%</dt><dd>" + link(p.fonte_percentual) + "</dd>" +
+          (p.credito_imagem ? "<dt>Foto</dt><dd>" + link(p.credito_imagem) + "</dd>" : "") +
+          (p.data_coleta ? "<dt>Coleta</dt><dd>" + data(p.data_coleta) + "</dd>" : "") +
+          "</dl></section>";
+      }).join("");
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+setor;tipo;nome;marca;embalagem;preco;em_promocao;url;ean;ncm;fonte_ncm;cesta_basica;data_coleta
+Mercearia;Arroz;Arroz Branco Namorado 5kg;Namorado;5 kg;29,58;sim;https://www.sondadelivery.com.br/delivery/produto/arroz-branco-namorado-5kg/1000036086;;;;sim;2026-11-25
+Bebidas;Refrigerante;Refrigerante Coca-Cola Original 2L;Coca-Cola;2 L;14,73;nao;https://www.sondadelivery.com.br/delivery/produto/refrigerante-coca-cola-original-pet-2l/1000007812;;;;nao;2026-11-25

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mercado Sem Imposto</title>
+  <meta name="description" content="Uma loja de mentira com os preços sem imposto. Toque no preço e veja quanto você paga de verdade.">
+  <meta name="theme-color" content="#F1F4F1">
+
+  <!-- Prévia do link (WhatsApp, Instagram). Coloque a imagem og-image.png (1200×630) na pasta. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mercado Sem Imposto">
+  <meta property="og:description" content="Quanto custaria sem imposto? Toque no preço e veja.">
+  <meta property="og:image" content="og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 9 13 3h15v26H13L4 23z' fill='%23D93A2B'/%3E%3Ccircle cx='11' cy='16' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261129e">
+</head>
+<body>
+  <a class="pular" href="#vitrine">Pular para os produtos</a>
+
+  <header class="topo">
+    <div class="topo-linha">
+      <a class="marca" href="./" aria-label="Mercado Sem Imposto, início">
+        <svg class="marca-etiqueta" viewBox="0 0 40 32" aria-hidden="true"><path d="M2 16 12 3h26v26H12z"/><circle cx="12.5" cy="16" r="3"/></svg>
+        <span class="marca-nome"><span>Mercado</span><span>Sem Imposto</span></span>
+      </a>
+      <form class="busca" id="formBusca" role="search">
+        <input id="busca" type="search" placeholder="Buscar produto" autocomplete="off" aria-label="Buscar produto ou marca">
+        <button type="submit" class="busca-botao" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        </button>
+      </form>
+      <button class="botao-sacola" id="abrirSacola" type="button" aria-label="Abrir carrinho">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="contador" id="contador" hidden>0</span>
+      </button>
+    </div>
+    <nav class="lojas" aria-label="Lojas">
+      <div class="lojas-lista" id="lojas"></div>
+    </nav>
+    <nav class="departamentos" aria-label="Departamentos">
+      <div class="departamentos-lista" id="departamentos"></div>
+    </nav>
+  </header>
+
+  <section class="abertura">
+    <div class="abertura-texto">
+      <h1 class="abertura-titulo" id="tituloLoja">Aqui, todo preço está sem imposto.</h1>
+      <p>Toque em “Ver com imposto” para descobrir quanto você paga de verdade.</p>
+      <p class="explica-loja" id="explicaLoja" hidden></p>
+    </div>
+    <button class="chave-geral" id="chaveGeral" type="button" aria-pressed="false">
+      <span class="chave-trilho" aria-hidden="true"><span class="chave-bola"></span></span>
+      <span class="chave-texto">Mostrar o imposto de tudo</span>
+    </button>
+  </section>
+
+  <div class="loja">
+    <div class="filtros-fundo" id="filtrosFundo" hidden></div>
+    <aside class="painel-filtros" id="painelFiltros" aria-labelledby="filtrosTitulo">
+      <div class="painel-cabeca">
+        <h2 id="filtrosTitulo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg>
+          Filtros
+        </h2>
+        <button type="button" class="painel-limpar" id="limparFiltros" hidden>Limpar</button>
+        <button class="fechar" id="fecharFiltros" type="button" aria-label="Fechar filtros">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="painel-grupos" id="gruposFiltro"></div>
+      <div class="painel-rodape">
+        <button type="button" class="painel-aplicar" id="aplicarFiltros">Ver produtos</button>
+      </div>
+    </aside>
+
+    <main id="vitrine" class="vitrine" tabindex="-1">
+      <nav class="trilha" id="trilha" aria-label="Você está em"></nav>
+      <div class="barra-resultados">
+        <p class="contagem" id="contagem" aria-live="polite"></p>
+        <div class="barra-resultados-acoes">
+          <button type="button" class="botao-filtrar" id="abrirFiltros">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg>
+            Filtrar <span class="botao-filtrar-n"></span>
+          </button>
+          <label class="ordenar">
+            <span>Ordenar por</span>
+            <select id="ordem"></select>
+          </label>
+        </div>
+      </div>
+      <div class="chips" id="chips" hidden></div>
+
+      <div class="grade" id="grade"></div>
+      <div class="paginacao" id="paginacao" hidden></div>
+    </main>
+  </div>
+
+  <footer class="rodape">
+    <p class="rodape-aviso"><strong>Site educativo. Não é uma loja. Valores aproximados.</strong></p>
+    <p id="coleta"></p>
+    <p>Os percentuais são estimativas da carga tributária total embutida no preço e podem variar por estado e por produto.</p>
+    <p><a href="fontes.html">Fontes e metodologia</a></p>
+  </footer>
+
+  <!-- Barra do carrinho (aparece quando há itens) -->
+  <button class="barra-sacola" id="barraSacola" type="button" hidden>
+    <span class="barra-sacola-itens" id="barraItens"></span>
+    <span class="barra-sacola-imposto" id="barraImposto"></span>
+    <span class="barra-sacola-acao">Ver carrinho</span>
+  </button>
+
+  <!-- Carrinho -->
+  <div class="sacola-fundo" id="sacolaFundo" hidden></div>
+  <aside class="sacola" id="sacola" aria-labelledby="sacolaTitulo" aria-hidden="true" inert>
+    <div class="sacola-cabeca">
+      <h2 id="sacolaTitulo">Seu carrinho</h2>
+      <button class="fechar" id="fecharSacola" type="button" aria-label="Fechar carrinho">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ul class="sacola-lista" id="sacolaLista"></ul>
+    <div class="sacola-vazia" id="sacolaVazia">
+      <p>Seu carrinho está vazio.</p>
+      <p>Adicione um produto para ver quanto imposto você levaria junto.</p>
+    </div>
+    <div class="sacola-totais" id="sacolaTotais" hidden>
+      <div class="linha"><span>Sem imposto</span><span id="totalSem"></span></div>
+      <div class="linha linha-imposto"><span>Imposto</span><span id="totalImposto"></span></div>
+      <div class="linha linha-total"><span>Você paga</span><span id="totalReal"></span></div>
+      <div class="barra-divisao" aria-hidden="true"><span class="parte-produto" id="sacolaParteProduto"></span><span class="parte-imposto" id="sacolaParteImposto"></span></div>
+      <p class="comparacao" id="comparacao"></p>
+      <button class="limpar" id="limparSacola" type="button">Esvaziar carrinho</button>
+    </div>
+  </aside>
+
+  <!-- Aviso que aparece ao abrir o site -->
+  <dialog class="info aviso-abertura" id="avisoAbertura" aria-labelledby="avisoTitulo">
+    <span class="selo-cesta">Cesta básica</span>
+    <h2 id="avisoTitulo">Antes de começar</h2>
+    <p><strong>Itens com a etiqueta “Cesta básica”</strong> entram na Cesta Básica Nacional em 2027, com alíquota zero dos novos impostos (CBS e IBS).</p>
+    <p>Mas o ICMS só sai de vez em 2033, e parte do imposto continua embutida no frete, na energia e na embalagem.</p>
+    <form method="dialog"><button class="info-ok" type="submit">Entendi, ver os produtos</button></form>
+  </dialog>
+
+  <!-- Explicação do "i" -->
+  <dialog class="info detalhe" id="info" aria-labelledby="infoTitulo">
+    <button class="fechar detalhe-fechar" type="button" data-fechar-detalhe aria-label="Fechar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="infoTexto"></div>
+    <div class="detalhe-acoes">
+      <button class="botao-adicionar" type="button" id="detalheAdicionar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span>
+      </button>
+      <form method="dialog"><button class="info-ok" type="submit">Fechar</button></form>
+    </div>
+  </dialog>
+
+
+  <script src="produtos.js?v=20261129e"></script>
+  <script src="produtos-automoveis.js?v=20261129e"></script>
+  <script src="produtos-tecnologia.js?v=20261129e"></script>
+  <script src="app.js?v=20261129e"></script>
+</body>
+</html>

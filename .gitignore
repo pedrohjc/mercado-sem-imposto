@@ -1,0 +1,5 @@
+.claude/
+*.tmp
+*.novo.js
+Thumbs.db
+.DS_Store
